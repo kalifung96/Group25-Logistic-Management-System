@@ -1,0 +1,29 @@
+# Private local state / secrets
+.venv/
+venv/
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+*secret*
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Local temporary evidence / downloads
+*.bak
+*.tmp
+*.zip

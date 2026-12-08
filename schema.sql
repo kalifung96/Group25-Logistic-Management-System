@@ -1,0 +1,9 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, salt TEXT NOT NULL, password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('customer','dispatcher','courier')), name TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), expires REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY, sku TEXT UNIQUE NOT NULL, name TEXT NOT NULL, stock INTEGER NOT NULL CHECK(stock>=0));
+CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES users(id), address TEXT NOT NULL, delivery_zone TEXT NOT NULL DEFAULT 'Kowloon Bay', status TEXT NOT NULL CHECK(status IN ('placed','dispatched','completed','cancelled')), created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS order_items(order_id INTEGER REFERENCES orders(id), product_id INTEGER REFERENCES products(id), quantity INTEGER NOT NULL CHECK(quantity>0), PRIMARY KEY(order_id,product_id));
+CREATE TABLE IF NOT EXISTS shipments(id INTEGER PRIMARY KEY, order_id INTEGER UNIQUE NOT NULL REFERENCES orders(id), courier_id INTEGER NOT NULL REFERENCES users(id), status TEXT NOT NULL CHECK(status IN ('assigned','in_transit','exception','delivered')), proof TEXT, eta TEXT NOT NULL, distance_km REAL, weight_kg REAL, service_type TEXT);
+CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, shipment_id INTEGER NOT NULL REFERENCES shipments(id), actor_id INTEGER NOT NULL REFERENCES users(id), status TEXT NOT NULL, note TEXT NOT NULL, created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS inventory_movements(id INTEGER PRIMARY KEY, product_id INTEGER NOT NULL REFERENCES products(id), order_id INTEGER REFERENCES orders(id), actor_id INTEGER NOT NULL REFERENCES users(id), delta INTEGER NOT NULL, reason TEXT NOT NULL, created TEXT NOT NULL);

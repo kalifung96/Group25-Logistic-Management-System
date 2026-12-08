@@ -1,0 +1,45 @@
+test_29_route_requires_dispatcher (test_ai_transport.AITransportTests.test_29_route_requires_dispatcher) ... ok
+test_30_route_requires_two_active_shipments (test_ai_transport.AITransportTests.test_30_route_requires_two_active_shipments) ... ok
+test_31_route_optimizes_or_preserves_baseline (test_ai_transport.AITransportTests.test_31_route_optimizes_or_preserves_baseline) ... ok
+test_32_route_rejects_bad_zone (test_ai_transport.AITransportTests.test_32_route_rejects_bad_zone) ... ok
+test_33_dispatch_requires_model_inputs (test_ai_transport.AITransportTests.test_33_dispatch_requires_model_inputs) ... ok
+test_34_eta_not_shown_before_first_transit (test_ai_transport.AITransportTests.test_34_eta_not_shown_before_first_transit) ... ok
+test_35_eta_real_trained_model_returns_prediction (test_ai_transport.AITransportTests.test_35_eta_real_trained_model_returns_prediction) ... ok
+test_36_eta_customer_privacy_and_courier_isolation (test_ai_transport.AITransportTests.test_36_eta_customer_privacy_and_courier_isolation) ... ok
+test_37_eta_failure_does_not_block_orders (test_ai_transport.AITransportTests.test_37_eta_failure_does_not_block_orders) ... ok
+test_38_eta_hides_active_prediction_after_completion (test_ai_transport.AITransportTests.test_38_eta_hides_active_prediction_after_completion) ... ok
+test_39_v2_schema_migration_preserves_existing_orders (test_ai_transport.AITransportTests.test_39_v2_schema_migration_preserves_existing_orders) ... ok
+test_40_route_rejects_unknown_origin (test_ai_transport.AITransportTests.test_40_route_rejects_unknown_origin) ... ok
+test_01_login_invalid (test_system.LogisticsTests.test_01_login_invalid) ... ok
+test_02_unauthenticated (test_system.LogisticsTests.test_02_unauthenticated) ... ok
+test_03_order_allocates_stock (test_system.LogisticsTests.test_03_order_allocates_stock) ... ok
+test_04_insufficient_stock_atomic (test_system.LogisticsTests.test_04_insufficient_stock_atomic) ... ok
+test_05_negative_quantity (test_system.LogisticsTests.test_05_negative_quantity) ... ok
+test_06_customer_privacy (test_system.LogisticsTests.test_06_customer_privacy) ... ok
+test_07_customer_cannot_dispatch (test_system.LogisticsTests.test_07_customer_cannot_dispatch) ... ok
+test_08_cancel_restores_stock_once (test_system.LogisticsTests.test_08_cancel_restores_stock_once) ... ok
+test_09_other_customer_cannot_cancel (test_system.LogisticsTests.test_09_other_customer_cannot_cancel) ... ok
+test_10_duplicate_dispatch (test_system.LogisticsTests.test_10_duplicate_dispatch) ... ok
+test_11_wrong_courier (test_system.LogisticsTests.test_11_wrong_courier) ... ok
+test_12_cannot_skip_transit (test_system.LogisticsTests.test_12_cannot_skip_transit) ... ok
+test_13_full_delivery (test_system.LogisticsTests.test_13_full_delivery) ... ok
+test_14_exception_recovery (test_system.LogisticsTests.test_14_exception_recovery) ... ok
+test_15_proof_required (test_system.LogisticsTests.test_15_proof_required) ... ok
+test_16_terminal_delivery (test_system.LogisticsTests.test_16_terminal_delivery) ... ok
+test_17_restock_ledger (test_system.LogisticsTests.test_17_restock_ledger) ... ok
+test_18_restock_role (test_system.LogisticsTests.test_18_restock_role) ... ok
+test_19_logout_revokes (test_system.LogisticsTests.test_19_logout_revokes) ... ok
+test_20_expired_session (test_system.LogisticsTests.test_20_expired_session) ... ok
+test_21_duplicate_product (test_system.LogisticsTests.test_21_duplicate_product) ... ok
+test_22_multi_item_rollback (test_system.LogisticsTests.test_22_multi_item_rollback) ... ok
+test_23_invalid_courier (test_system.LogisticsTests.test_23_invalid_courier) ... ok
+test_24_concurrent_stock (test_system.LogisticsTests.test_24_concurrent_stock) ... ok
+test_25_eta_baseline (test_system.LogisticsTests.test_25_eta_baseline) ... ok
+test_26_cancel_dispatched_rejected (test_system.LogisticsTests.test_26_cancel_dispatched_rejected) ... ok
+test_27_boolean_quantity_rejected (test_system.LogisticsTests.test_27_boolean_quantity_rejected) ... ok
+test_28_unknown_product (test_system.LogisticsTests.test_28_unknown_product) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 23.903s
+
+OK

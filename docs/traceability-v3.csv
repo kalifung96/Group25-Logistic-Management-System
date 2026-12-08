@@ -1,0 +1,13 @@
+Requirement ID,Testable requirement,Implementation API,Test evidence,Scope/status
+FR-01,Demo login/logout and expiring session revocation,POST /api/login; POST /api/logout,"test_01,02,19,20",Implemented
+FR-02,Customer order creation and atomic inventory allocation,POST /api/orders,"test_03,04,05,21,22,27,28",Implemented
+FR-03,Customer order privacy and courier assignment isolation,GET /api/dashboard,"test_06,11; test_36",Implemented
+FR-04,Pre-dispatch cancellation restores inventory once,POST /api/cancel,"test_08,09,26",Implemented
+FR-05,Dispatcher creates one shipment with model input fields,POST /api/shipments,"test_07,10,23; test_33",Implemented
+FR-06,Courier status machine blocks invalid transitions,POST /api/tracking,"test_11,12,16",Implemented
+FR-07,Courier exception and recovery logged in events,POST /api/tracking,test_14; HTTP smoke,Implemented
+FR-08,Delivery proof and atomic order completion,POST /api/tracking,"test_13,15,16; HTTP smoke",Implemented
+FR-09,Dispatcher receives stock and tracks movements,POST /api/stock; GET /api/dashboard,"test_17,18,24",Implemented
+FR-10,Authorized on-demand ML duration prediction with safe fallback,POST /api/ai/estimate,"test_34,35,36,37,38; HTTP smoke",Implemented; synthetic-data only
+FR-11,Dispatcher route stop heuristic for 2 to 20 active shipments,POST /api/routes/optimize,"test_29,30,31,32,40; HTTP smoke",Implemented; straight-line demo only
+FR-12,Non-destructive upgrade from v2 data,seed() startup migration,test_39,Implemented; backup before migration

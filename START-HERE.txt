@@ -1,0 +1,12 @@
+Group 25 Logistics v3 - Smart Delivery (12 Nov 2026)
+
+Open a terminal inside logistics-system-v3 and run:
+  python3 -m pip install -r requirements-ai.txt
+  python3 verify.py
+  python3 -m ai_module.evaluate_model
+  python3 app.py --port 8000
+Then open http://127.0.0.1:8000
+
+Demo users: alice, bob, dispatch, courier, courier2; password DemoPass123!
+Read README.md and docs/V3-SMART-DELIVERY-HANDOFF.md.
+Do not mistake the old v2 master-plan/diagrams or 24-hour DB placeholder for the current on-demand AI result.

@@ -1,0 +1,333 @@
+{
+  "base_url": "http://127.0.0.1:43093",
+  "requests_passed": 20,
+  "records": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "body": {
+        "application": "group25-logistics",
+        "version": "3.0-ai-transport"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "body": "HTML served"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard",
+      "status": 401,
+      "body": {
+        "error": "Please sign in"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "body": {
+        "token": "[REDACTED]",
+        "role": "customer",
+        "name": "Alice Customer"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "body": {
+        "token": "[REDACTED]",
+        "role": "dispatcher",
+        "name": "Dispatch Officer"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "body": {
+        "token": "[REDACTED]",
+        "role": "courier",
+        "name": "Courier One"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/orders",
+      "status": 200,
+      "body": {
+        "order_id": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/shipments",
+      "status": 200,
+      "body": {
+        "shipment_id": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/tracking",
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/estimate",
+      "status": 200,
+      "body": {
+        "predicted_duration_hours": 1.16,
+        "model_version": "eta-v3-retrained-synthetic",
+        "prediction_status": "available",
+        "shipment_id": 1,
+        "estimated_delivery_utc": "2026-11-14T18:37:26+00:00",
+        "estimate_basis": "Total estimated duration from first In transit event; not live time remaining.",
+        "disclaimer": "Synthetic-data prototype. Not a real-world delivery guarantee."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/orders",
+      "status": 200,
+      "body": {
+        "order_id": 2
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/shipments",
+      "status": 200,
+      "body": {
+        "shipment_id": 2
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/routes/optimize",
+      "status": 200,
+      "body": {
+        "algorithm": "nearest-neighbour + 2-opt heuristic",
+        "distance_basis": "Approximate zone-centroid straight-line distances, not road distances or traffic",
+        "origin_zone": "Kowloon Bay",
+        "stop_count": 2,
+        "baseline_km": 12.66,
+        "optimized_km": 12.66,
+        "distance_reduction_percent": 0,
+        "original_stops": [
+          {
+            "shipment_id": 1,
+            "order_id": 1,
+            "zone": "Mong Kok"
+          },
+          {
+            "shipment_id": 2,
+            "order_id": 2,
+            "zone": "Tsuen Wan"
+          }
+        ],
+        "suggested_stops": [
+          {
+            "shipment_id": 1,
+            "order_id": 1,
+            "zone": "Mong Kok"
+          },
+          {
+            "shipment_id": 2,
+            "order_id": 2,
+            "zone": "Tsuen Wan"
+          }
+        ],
+        "notice": "Suggested order only. It does not modify courier assignments, actual shipment status or navigation."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/tracking",
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/tracking",
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/tracking",
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard",
+      "status": 200,
+      "body": {
+        "role": "customer",
+        "name": "Alice Customer",
+        "products": [
+          {
+            "id": 1,
+            "sku": "BOX-A",
+            "name": "Office supplies box",
+            "stock": 27
+          },
+          {
+            "id": 2,
+            "sku": "BOX-B",
+            "name": "Household goods box",
+            "stock": 20
+          }
+        ],
+        "orders": [
+          {
+            "id": 2,
+            "customer_id": 1,
+            "address": "FICTIONAL stop B",
+            "delivery_zone": "Tsuen Wan",
+            "status": "dispatched",
+            "created": "2026-11-14T17:27:52+00:00",
+            "customer": "Alice Customer",
+            "shipment_id": 2,
+            "courier_id": 4,
+            "shipment_status": "assigned",
+            "eta": "2026-11-15T17:27:52+00:00",
+            "proof": null,
+            "items": [
+              {
+                "order_id": 2,
+                "product_id": 1,
+                "quantity": 1,
+                "name": "Office supplies box"
+              }
+            ],
+            "events": [
+              {
+                "id": 3,
+                "shipment_id": 2,
+                "actor_id": 3,
+                "status": "assigned",
+                "note": "Courier assigned",
+                "created": "2026-11-14T17:27:52+00:00"
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "customer_id": 1,
+            "address": "FICTIONAL demo address",
+            "delivery_zone": "Mong Kok",
+            "status": "completed",
+            "created": "2026-11-14T17:27:50+00:00",
+            "customer": "Alice Customer",
+            "shipment_id": 1,
+            "courier_id": 4,
+            "shipment_status": "delivered",
+            "eta": "2026-11-15T17:27:50+00:00",
+            "proof": "Fictional Recipient",
+            "items": [
+              {
+                "order_id": 1,
+                "product_id": 1,
+                "quantity": 2,
+                "name": "Office supplies box"
+              }
+            ],
+            "events": [
+              {
+                "id": 1,
+                "shipment_id": 1,
+                "actor_id": 3,
+                "status": "assigned",
+                "note": "Courier assigned",
+                "created": "2026-11-14T17:27:50+00:00"
+              },
+              {
+                "id": 2,
+                "shipment_id": 1,
+                "actor_id": 4,
+                "status": "in_transit",
+                "note": "HTTP demonstration transit",
+                "created": "2026-11-14T17:27:50+00:00"
+              },
+              {
+                "id": 4,
+                "shipment_id": 1,
+                "actor_id": 4,
+                "status": "exception",
+                "note": "HTTP demonstration exception",
+                "created": "2026-11-14T17:27:52+00:00"
+              },
+              {
+                "id": 5,
+                "shipment_id": 1,
+                "actor_id": 4,
+                "status": "in_transit",
+                "note": "HTTP demonstration in_transit",
+                "created": "2026-11-14T17:27:52+00:00"
+              },
+              {
+                "id": 6,
+                "shipment_id": 1,
+                "actor_id": 4,
+                "status": "delivered",
+                "note": "HTTP demonstration delivered",
+                "created": "2026-11-14T17:27:52+00:00"
+              }
+            ]
+          }
+        ],
+        "couriers": [],
+        "movements": [],
+        "demo_zones": [
+          "Central",
+          "Tsim Sha Tsui",
+          "Mong Kok",
+          "Kowloon Bay",
+          "Kwun Tong",
+          "Kwai Chung",
+          "Tsuen Wan",
+          "Sha Tin"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/tracking",
+      "status": 409,
+      "body": {
+        "error": "Invalid shipment transition"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/logout",
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard",
+      "status": 401,
+      "body": {
+        "error": "Please sign in"
+      }
+    }
+  ]
+}
